@@ -106,6 +106,16 @@ h2 {
   margin-bottom: 5px;
 }
 
+.research-directions {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  padding-left: 22px;
+}
+
+.research-directions li {
+  margin-bottom: 7px;
+}
+
 .older-news {
   margin: 2px 0 0 22px;
 }
@@ -182,6 +192,10 @@ h2 {
 
 @media (max-width: 600px) {
   .news-list {
+    padding-left: 20px;
+  }
+
+  .research-directions {
     padding-left: 20px;
   }
 
