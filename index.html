@@ -7,10 +7,12 @@
   <meta name="description" content="Zeyuan Yang, PhD student at University of Massachusetts Amherst. Research on multimodal foundation models, embodied agents and real-time full-duplex interaction.">
   <meta name="author" content="Zeyuan Yang">
   <base target="_blank">
+  <link rel="preload" as="image" href="images/hills.webp" media="(min-width: 761px)">
+  <link rel="preload" as="image" href="images/hills-small.webp" media="(max-width: 760px)">
   <link rel="icon" href="images/favicon/bear.ico">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=70400b5">
+  <link rel="stylesheet" href="stylesheet.css?v=20261224a">
 </head>
 <body>
   <a class="skip" href="#main" target="_self">Skip to content</a>
@@ -26,11 +28,16 @@
   </header>
 
   <main id="main">
-    <section class="hero" aria-labelledby="name">
+    <div class="landscape">
+      <h1 id="name">Zeyuan Yang</h1>
+    </div>
+    <section class="hero split" aria-labelledby="name">
+      <a class="portrait" href="images/profile/selfie-sg.jpg" aria-label="View full portrait of Zeyuan Yang">
+        <img fetchpriority="high" src="images/previews/selfie-sg.webp" width="560" height="560" alt="Zeyuan Yang">
+      </a>
       <div class="intro">
-        <h1 id="name">Zeyuan Yang</h1>
-        <p>Zeyuan is a third-year PhD student at the <a href="https://www.umass.edu/">University of Massachusetts Amherst</a>, advised by <a href="https://people.csail.mit.edu/ganchuang/">Prof. Chuang Gan</a> and <a href="https://hcr.cs.umass.edu/index.html">Prof. Hao Zhang</a>. He studies multimodal foundation models and embodied agents, with a focus on real-time interaction.</p>
-        <p>He earned his master’s in computer science at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, where he worked with <a href="https://nlp.csai.tsinghua.edu.cn/~ly/">Prof. Yang Liu</a> and <a href="http://www.lpeng.net/">Prof. Peng Li</a>. He also holds a bachelor’s degree from Tsinghua’s School of Economics and Management.</p>
+        <p>Zeyuan is a third-year PhD student at the <a href="https://www.umass.edu/">University of Massachusetts Amherst</a>, advised by <a href="https://people.csail.mit.edu/ganchuang/">Prof.&nbsp;Chuang&nbsp;Gan</a> and <a href="https://hcr.cs.umass.edu/index.html">Prof.&nbsp;Hao&nbsp;Zhang</a>. He studies multimodal foundation models and embodied agents, with a focus on real-time interaction.</p>
+        <p>He earned his master’s in computer science at <a href="https://www.tsinghua.edu.cn/en/">Tsinghua University</a>, where he worked with <a href="https://nlp.csai.tsinghua.edu.cn/~ly/">Prof.&nbsp;Yang&nbsp;Liu</a> and <a href="http://www.lpeng.net/">Prof.&nbsp;Peng&nbsp;Li</a>. He also holds a bachelor’s degree from Tsinghua’s School of Economics and Management.</p>
         <p>He welcomes <a href="mailto:yangzeyuan2020@gmail.com">collaborations and research discussions</a>.</p>
         <div class="social">
           <a href="mailto:yangzeyuan2020@gmail.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
@@ -39,9 +46,6 @@
           <a href="https://x.com/miiche_yang"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h5l13 18h-5zM21 3l-7.4 8.3M3 21l7.4-8.3"/></svg>Twitter</a>
         </div>
       </div>
-      <a class="portrait" href="images/profile/selfie-sg.jpg" aria-label="View full portrait of Zeyuan Yang">
-        <img fetchpriority="high" src="images/previews/selfie-sg.webp" width="560" height="560" alt="Zeyuan Yang">
-      </a>
     </section>
 
     <section id="news" class="split">
@@ -71,19 +75,35 @@
       <h2>Research</h2>
       <div class="directions">
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="4" width="20" height="16" rx="2.5"/><circle cx="9" cy="9" r="1.6"/><path d="m4 18 5-5 3 3 5-6 6 6M10 24h17a2 2 0 0 0 2-2V10M11 28h13"/></svg>
+          <svg viewBox="0 0 62 48" aria-hidden="true">
+            <rect x="3" y="4" width="43" height="30" rx="2.5"/>
+            <path d="M9 40h41a2 2 0 0 0 2-2V10M15 46h41a2 2 0 0 0 2-2V16"/>
+            <circle cx="30" cy="14" r="5.3" fill="#d97142" stroke="none"/>
+            <path fill="#adcdc4" d="m3 27 12-11 12 10 9-7 10 8v5q0 2-2 2H5q-2 0-2-2Z"/>
+            <path d="m17 34 10-8 10 8"/>
+          </svg>
           <h3>Multimodal models<br> &amp; post-training</h3>
           <p>Separating perception errors from reasoning errors to improve vision-language models through post-training.</p>
           <div class="works"><a href="https://arxiv.org/abs/2610.21380">PARA</a> <a href="https://arxiv.org/abs/2506.17218">Mirage</a></div>
         </article>
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13"/><path d="m22 10-4 8-8 4 4-8zM14 14l4 4"/></svg>
+          <svg viewBox="0 0 62 48" aria-hidden="true">
+            <path fill="#d8e6df" d="m2 42 16-26 7 11 12-20 23 35Z"/>
+            <path fill="#90b7b1" d="M37 7 27 32l10 10h23Z"/>
+            <path d="m16 42 9-15M37 7v-5"/>
+            <path stroke="none" fill="#d97142" d="M37 1h14l-4 3 4 3H37Z"/>
+            <path stroke-dasharray="2 3.6" d="M4 46c3-6 17 0 26-6s-8-7 0-13 13-7 9-13"/>
+          </svg>
           <h3>Embodied agents<br> in the real world</h3>
           <p>Helping agents navigate unfamiliar spaces using visual cues, sound and memory.</p>
           <div class="works"><a href="https://miicheyang.github.io/athena-nav/">ATHENA</a> <a href="https://arxiv.org/abs/2412.10471">VCA</a> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_RILA_Reflective_and_Imaginative_Language_Agent_for_Zero-Shot_Semantic_Audio-Visual_CVPR_2024_paper.pdf">RILA</a></div>
         </article>
         <article>
-          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 14v4m5-9v14m5-20v26m6-19v12m5-16v20m5-13v6"/></svg>
+          <svg viewBox="0 0 62 48" aria-hidden="true">
+            <circle cx="31" cy="24" r="19" fill="#d8e6df" stroke="none"/>
+            <path d="M1 24h6q3 0 4-6t4 6q3 20 6-3t6 0q4 37 7 4t6-1q3 17 6 2t6-2h9"/>
+            <path stroke="#d97142" d="M5 32c9 14 13-24 20-15s9 23 16 10 10-23 16-11"/>
+          </svg>
           <h3>Real-time multimodal<br> duplex interaction</h3>
           <p>Using live audio and video to help assistants decide when to listen, speak or interrupt.</p>
           <div class="works"><a href="https://arxiv.org/abs/2612.37717">Bandera</a></div>
@@ -375,8 +395,45 @@
       <a class="address" href="mailto:yangzeyuan2020@gmail.com">yangzeyuan2020@gmail.com ↗</a>
     </div>
     <a href="#top" target="_self">Back to top ↑</a>
+    <div class="pastimes" role="group" aria-label="Outside research">
+      <button type="button" aria-label="Movies" data-move="clap">🎬</button>
+      <button type="button" aria-label="Cats" data-move="peek">🐱</button>
+      <button type="button" aria-label="Whisky" data-move="cheers">🥃</button>
+      <button type="button" aria-label="Drums" data-move="beat">🥁</button>
+      <button type="button" aria-label="Travel" data-move="fly">✈️</button>
+      <button type="button" aria-label="Basketball" data-move="bounce">🏀</button>
+      <button type="button" aria-label="Weightlifting" data-move="lift">🏋️</button>
+      <button type="button" aria-label="Reading" data-move="flip">📖</button>
+      <button type="button" aria-label="Cooking" data-move="toss">🍳</button>
+    </div>
   </footer>
   <script>
+    const moves = {
+      clap: ['rotate(-22deg) translateY(-5px)', 'rotate(10deg)', 'rotate(-10deg)'],
+      peek: ['translateY(-7px) rotate(-15deg)', 'translateY(-7px) rotate(14deg)'],
+      cheers: ['translate(-4px, -6px) rotate(-10deg)', 'translate(5px, -9px) rotate(23deg)'],
+      beat: ['scale(1.18, .8)', 'scale(.88, 1.2)', 'scale(1.2, .82)', 'scale(.9, 1.14)'],
+      fly: ['translate(-3px, 3px)', 'translate(12px, -15px) rotate(14deg)', 'translate(17px, -14px) rotate(45deg)'],
+      bounce: ['translateY(-15px)', 'scale(1.15, .82)', 'translateY(-7px)', 'scale(1.05, .93)'],
+      lift: ['translateY(3px) scaleY(.88)', 'translateY(-9px)', 'translateY(-9px)'],
+      flip: ['perspective(80px) rotateY(55deg)', 'perspective(80px) rotateY(-38deg)'],
+      toss: ['translateY(3px) rotate(-16deg)', 'translateY(-10px) rotate(24deg)', 'rotate(-8deg)']
+    }
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+    for (const icon of document.querySelectorAll('.pastimes button')) {
+      function play() {
+        if (reducedMotion.matches || !icon.animate || icon.getAnimations().length) return
+        icon.animate(
+          { transform: ['none', ...moves[icon.dataset.move], 'none'] },
+          { duration: 650, easing: 'ease-in-out' }
+        )
+      }
+      icon.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') play()
+      })
+      icon.addEventListener('click', play)
+    }
+
     const list = document.getElementById('publication-list')
     const controls = document.querySelector('.switch')
     function showPapers(view) {
@@ -393,7 +450,7 @@
     controls.hidden = false
 
     // Only play visible clips. Visitors who prefer reduced motion can start them manually.
-    if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
       const playback = new IntersectionObserver(entries => {
         for (const {target, isIntersecting} of entries) {
           if (isIntersecting) target.play().catch(() => { target.controls = true })
