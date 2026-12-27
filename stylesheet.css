@@ -25,13 +25,37 @@
 }
 * { box-sizing: border-box }
 body {
+  position: relative;
+  isolation: isolate;
   margin: 0;
   background:
-    radial-gradient(ellipse 52% 490px at 83% 4px, #dcece8, transparent),
-    radial-gradient(ellipse 50% 415px at 9% 0, #f5e9d8, transparent),
+    radial-gradient(ellipse 49% 540px at 88% 118px, #d6ebe6, transparent),
+    radial-gradient(ellipse 49% 480px at 6% 50px, #f7e8d4, transparent),
     var(--paper);
   color: var(--text);
   font: 400 16px/1.62 "DM Sans", Arial, sans-serif;
+}
+body::before, body::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 60%;
+  pointer-events: none;
+  background: url(images/contours.svg) right top / max(800px, 100%) auto repeat-y;
+  opacity: .82;
+  mask-image:
+    radial-gradient(ellipse 79% 500px at 100% 130px, #0004, #0002 56%, transparent 92%),
+    linear-gradient(to left, #0002, transparent max(12vw, 50vw - 470px));
+}
+body::before {
+  inset-inline: 0 auto;
+  transform: scaleX(-1);
+  background-position: right -450px;
+  opacity: .66;
+  mask-image:
+    radial-gradient(ellipse 50% 290px at 100% 0, #0004, transparent),
+    linear-gradient(to left, #0002, transparent max(12vw, 50vw - 470px));
 }
 header, footer, section { width: var(--width); margin-inline: auto }
 a { color: var(--link); text-decoration: none }
@@ -193,6 +217,17 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
+  body::before, body::after {
+    background-size: 535px auto;
+    mask-image:
+      radial-gradient(ellipse 53% 185px at 100% 40px, #0003, transparent),
+      linear-gradient(to left, #0002, transparent 8vw);
+  }
+  body::after {
+    mask-image:
+      radial-gradient(ellipse 100% 215px at 100% 24px, #0004, transparent),
+      linear-gradient(to left, #0002, transparent 8vw);
+  }
   header { gap: 10px; min-height: 58px; font-size: clamp(11px, 3.1vw, 14px) }
   nav { flex: 1; justify-content: space-between; gap: 4px }
   nav a { padding: 8px 0 }
