@@ -134,12 +134,18 @@ details ul { margin-top: 16px }
 .paper-honor { color: #bd3028; font-weight: 650 }
 .directions { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 26px }
 .directions article { display: flex; flex-direction: column; align-items: start; padding: 0 clamp(22px,3vw,44px) }
+@media (min-width: 761px) {
+  @supports (grid-template-rows: subgrid) {
+    .directions article { display: grid; grid-template-rows: subgrid; grid-row: span 4 }
+    .directions .works { margin-top: 0; align-self: start }
+  }
+}
 .directions article:first-child { padding-left: 0 }
 .directions article:last-child { padding-right: 0 }
 .directions article + article { border-left: 1px solid var(--line) }
 .directions svg { color: #21575b; width: 62px; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none; margin-bottom: 15px }
 .directions p { margin: 10px 0 16px; max-width: 35ch; font-size: 15px }
-.works { margin-top: auto; gap: 15px; flex-wrap: wrap; font-size: 14px; font-weight: 650 }
+.works { margin-top: auto; gap: 7px 15px; align-content: start; flex-wrap: wrap; font-size: 14px; font-weight: 650 }
 .works a::after { content: " ↗"; font-size: .9em }
 
 .section-head { margin-bottom: 12px }

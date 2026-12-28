@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en" id="top">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VCA: Video Curious Agent for Long Video Understanding · ICCV 2025</title>
+  <meta name="description" content="Follow Video Curious Agent as it scores video segments, zooms in on promising moments and keeps key frames in memory to answer questions about long videos.">
+  <meta property="og:title" content="VCA: Video Curious Agent for Long Video Understanding">
+  <meta property="og:image" content="https://miicheyang.github.io/images/VCA.jpg">
+  <meta property="og:url" content="https://miicheyang.github.io/vca/">
+  <meta name="theme-color" content="#faf8f1">
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#method">Skip to method</a>
+  <header>
+    <a class="brand" href="#top"><img src="mark.svg" width="28" height="28" alt="">VCA</a>
+    <nav aria-label="Sections">
+      <a href="#method"><span>01</span> Method</a>
+      <a href="#demo"><span>02</span> Demo</a>
+      <a href="#results"><span>03</span> Results</a>
+      <a href="#bibtex">BibTeX</a>
+    </nav>
+    <a class="pill dark" href="https://arxiv.org/abs/2412.10471" target="_blank" rel="noopener">arXiv ↗</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div>
+        <p class="tag">ICCV 2025 &nbsp; · &nbsp; UMass Amherst &nbsp; · &nbsp; MIT</p>
+        <h1><span class="word">V<span class="play">C</span>A</span>Video Curious Agent for<br> Long Video Understanding</h1>
+        <div class="actions">
+          <a class="pill dark" href="https://arxiv.org/abs/2412.10471" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6zM14 3v6h5M9 13h7M9 17h5"/></svg>Paper</a>
+          <a class="pill" href="https://github.com/UMass-Embodied-AGI/VCA" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>Code</a>
+          <a class="pill" href="#bibtex"><svg viewBox="0 0 24 24"><path d="M9 5H4v14h5M15 5h5v14h-5"/></svg>BibTeX</a>
+        </div>
+        <div class="authors">
+          <a href="../" target="_blank" rel="noopener">Zeyuan Yang<sup>1*</sup></a>
+          <a href="https://chendl02.github.io/" target="_blank" rel="noopener">Delin Chen<sup>1*</sup></a>
+          <a href="https://openreview.net/profile?id=~Xueyang_Yu1" target="_blank" rel="noopener">Xueyang Yu<sup>1</sup></a>
+          <a href="https://maohaos2.github.io/Maohao/" target="_blank" rel="noopener">Maohao Shen<sup>2</sup></a>
+          <a href="https://people.csail.mit.edu/ganchuang/" target="_blank" rel="noopener">Chuang Gan<sup>1</sup></a>
+        </div>
+        <p class="affil"><sup>1</sup> UMass Amherst &nbsp; <sup>2</sup> MIT &nbsp; <sup>*</sup> Co-first authors</p>
+      </div>
+      <a class="cover" href="#method" aria-label="Explore the search process">
+        <svg viewBox="0 0 560 420" aria-hidden="true">
+          <defs>
+            <pattern id="holes" width="15" height="10" patternUnits="userSpaceOnUse"><rect width="9" height="7" rx="1" fill="#faf8f1"/></pattern>
+            <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse"><circle r="1.05" cx="2" cy="2" fill="#172c45"/></pattern>
+            <clipPath id="lens"><circle cx="312" cy="187" r="110"/></clipPath>
+          </defs>
+          <circle cx="296" cy="209" r="186" fill="#f1e9d8"/>
+          <circle cx="418" cy="121" r="84" fill="url(#screen)" opacity=".4"/>
+          <path d="M51 284Q4 354 109 350C168 348 238 290 276 299" stroke="#eb4b1b" stroke-width="2" stroke-dasharray="5 6" fill="none"/>
+          <circle cx="276" cy="299" r="5" fill="#eb4b1b"/>
+          <g transform="rotate(-11 280 200)">
+            <rect x="21" y="132" width="518" height="137" rx="4" fill="#172c45"/>
+            <path fill="url(#holes)" d="M30 140h501v8H30zM30 250h501v8H30z"/>
+            <image href="frames/1.webp" x="30" y="153" width="161" height="92" preserveAspectRatio="xMidYMid slice"/>
+            <image href="frames/2.webp" x="199" y="153" width="161" height="92" preserveAspectRatio="xMidYMid slice"/>
+            <image href="frames/3.webp" x="368" y="153" width="161" height="92" preserveAspectRatio="xMidYMid slice"/>
+          </g>
+          <path stroke="#172c45" stroke-width="17" d="M382 270l86 101"/>
+          <path stroke="#172c45" stroke-width="36" stroke-linecap="round" d="m417 311 61 72"/>
+          <path stroke="#fb5522" stroke-width="36" d="m424 319 6 7"/>
+          <circle cx="312" cy="187" r="124" fill="#faf8f1" stroke="#172c45" stroke-width="11"/>
+          <image clip-path="url(#lens)" href="frames/10.webp" x="96" y="72" width="423" height="230" preserveAspectRatio="xMidYMid slice"/>
+          <path d="M242 161v-18h20m101 0h20v18m0 52v18h-20m-101 0h-20v-18" fill="none" stroke="#ff7540" stroke-width="4"/>
+          <path d="M101 69v42l36-21z" fill="#f04b1b"/>
+          <g stroke="#f04b1b" stroke-width="4"><path d="M156 119l-22-4m26-9-16-16m30 10-5-23"/></g>
+        </svg>
+      </a>
+    </div>
+    <section id="method">
+      <p class="number">01 &nbsp; — &nbsp; Method</p>
+      <h2>Where should the agent look next?</h2>
+      <p class="lead">VCA starts with a few frames from across the video. At each step, it can search a shorter interval, revisit an earlier one or answer the question.</p>
+      <div class="flow">
+        <div class="steps" role="group" aria-label="Highlight a search step">
+          <button type="button" aria-pressed="true"><b>Score the gaps</b>VCA scores each interval for relevance to the question. The middle interval scores highest at 0.8.</button>
+          <button type="button" aria-pressed="false"><b>Look closer</b>The agent samples new frames inside the chosen interval. A second pass narrows the search to the interval scored 0.9.</button>
+          <button type="button" aria-pressed="false"><b>Answer from memory</b>A fixed-size buffer keeps the most useful frames across rounds. Once the evidence is sufficient, the agent answers.</button>
+        </div>
+        <figure>
+          <div class="row active">
+            <div class="strip"><img src="frames/1.webp" alt="A man faces a wall"><img src="frames/2.webp" alt="Two people in the room"><img src="frames/3.webp" alt="A woman at a desk"><img src="frames/4.webp" alt="The man returns"></div>
+            <div class="scores"><span>0.3</span><strong>0.8</strong><span>0.5</span></div>
+          </div>
+          <div class="row">
+            <div class="strip"><img src="frames/5.webp" alt="A man looks down"><img src="frames/6.webp" alt="A desk and papers"><img src="frames/7.webp" alt="The woman is seated"><img src="frames/8.webp" alt="A wider view of the room"></div>
+            <div class="scores"><span>0.4</span><strong>0.9</strong><span>0.1</span></div>
+          </div>
+          <div class="row">
+            <div class="strip"><img src="frames/9.webp" alt="Portrait sketches"><img src="frames/10.webp" alt="A woman at a desk in front of a wall of sketches"><img src="frames/11.webp" alt="She holds up her drawing"><img src="frames/12.webp" alt="She looks back at the desk"></div>
+          </div>
+          <figcaption>Search trace from <a href="https://arxiv.org/pdf/2412.10471#page=3" target="_blank" rel="noopener">Figure 3 ↗</a> · Orange marks the selected interval.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section id="demo">
+      <p class="number">02 &nbsp; — &nbsp; Demo</p>
+      <h2>Follow one question through a video.</h2>
+      <video controls playsinline preload="none" width="1280" height="720" poster="poster.webp" src="demo.mp4" aria-label="VCA search demonstration, 92 seconds"></video>
+    </section>
+    <section id="results">
+      <p class="number">03 &nbsp; — &nbsp; Results</p>
+      <h2>Higher accuracy with fewer frames.</h2>
+      <p class="lead">VCA uses GPT-4o to guide its search. The comparison below shows GPT-4o with fixed frame sampling and VCA with adaptive sampling.</p>
+      <div class="tables">
+        <table>
+          <caption>EgoSchema subset</caption>
+          <thead><tr><th>Method</th><th>Frames</th><th>Accuracy</th></tr></thead>
+          <tbody><tr><th>GPT-4o</th><td>32</td><td>70.4%</td></tr><tr><th>VCA</th><td>7.2</td><td>73.6%</td></tr></tbody>
+        </table>
+        <table>
+          <caption>LVBench</caption>
+          <thead><tr><th>Method</th><th>Frames</th><th>Accuracy</th></tr></thead>
+          <tbody><tr><th>GPT-4o</th><td>64</td><td>34.7%</td></tr><tr><th>VCA</th><td>20.0</td><td>41.3%</td></tr></tbody>
+        </table>
+      </div>
+      <p class="note">VCA frame counts are averages. See <a href="https://arxiv.org/pdf/2412.10471#page=6" target="_blank" rel="noopener">Tables 1 and 2 ↗</a> for the full comparison.</p>
+    </section>
+    <section id="bibtex">
+      <div class="citation"><h2>BibTeX</h2><button class="pill" type="button" aria-live="polite">Copy</button></div>
+      <pre><code>@inproceedings{yang2025vca,
+  title = {VCA: Video Curious Agent for Long Video Understanding},
+  author = {Yang, Zeyuan and Chen, Delin and Yu, Xueyang and Shen, Maohao and Gan, Chuang},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision},
+  year = {2025}
+}</code></pre>
+    </section>
+  </main>
+  <footer><a href="../" target="_blank" rel="noopener">Zeyuan Yang ↗</a><a href="#top">Back to top ↑</a></footer>
+  <script>
+    const steps = document.querySelectorAll('.steps button')
+    const rows = document.querySelectorAll('.row')
+    steps.forEach((step, index) => step.addEventListener('click', () => {
+      steps.forEach((item, i) => item.setAttribute('aria-pressed', i === index))
+      rows.forEach((row, i) => row.classList.toggle('active', i === index))
+    }))
+    const copy = document.querySelector('.citation button')
+    copy.addEventListener('click', async () => {
+      const code = document.querySelector('code')
+      try {
+        await navigator.clipboard.writeText(code.textContent)
+        copy.textContent = 'Copied'
+      } catch {
+        window.getSelection().selectAllChildren(code)
+        copy.textContent = 'Text selected'
+      }
+      setTimeout(() => { copy.textContent = 'Copy' }, 2000)
+    })
+  </script>
+</body>
+</html>

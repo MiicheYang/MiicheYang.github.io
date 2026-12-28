@@ -10,7 +10,7 @@
   <link rel="icon" href="images/favicon/bear.ico">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=20261228b">
+  <link rel="stylesheet" href="stylesheet.css?v=20261228c">
 </head>
 <body>
   <a class="skip" href="#main" target="_self">Skip to content</a>
@@ -79,8 +79,8 @@
             <path d="m17 34 10-8 10 8"/>
           </svg>
           <h3>Multimodal models<br> &amp; post-training</h3>
-          <p>Separating perception errors from reasoning errors to improve vision-language models through post-training.</p>
-          <div class="works"><a href="https://arxiv.org/abs/2610.21380">PARA</a> <a href="https://arxiv.org/abs/2506.17218">Mirage</a></div>
+          <p>Studying how vision-language models perceive, reason and interpret videos, and improving them through post-training.</p>
+          <div class="works"><a href="https://umass-embodied-agi.github.io/Kaleido/">Kaleido</a> <a href="https://arxiv.org/abs/2610.21380">PARA</a> <a href="https://arxiv.org/abs/2609.30130">SVGLM</a> <a href="https://arxiv.org/abs/2606.04264">UniCanvas</a> <a href="https://vlm-mirage.github.io/">Mirage</a></div>
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
@@ -91,8 +91,8 @@
             <path stroke-dasharray="2 3.6" d="M4 46c3-6 17 0 26-6s-8-7 0-13 13-7 9-13"/>
           </svg>
           <h3>Embodied agents<br> in the real world</h3>
-          <p>Helping agents navigate unfamiliar spaces using visual cues, sound and memory.</p>
-          <div class="works"><a href="https://miicheyang.github.io/athena-nav/">ATHENA</a> <a href="https://arxiv.org/abs/2412.10471">VCA</a> <a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_RILA_Reflective_and_Imaginative_Language_Agent_for_Zero-Shot_Semantic_Audio-Visual_CVPR_2024_paper.pdf">RILA</a></div>
+          <p>Building agents that explore unfamiliar spaces, write code to control robots and adapt when people intervene.</p>
+          <div class="works"><a href="https://umass-embodied-agi.github.io/PRIME/">PRIME</a> <a href="https://miicheyang.github.io/athena-nav/">ATHENA</a> <a href="https://umass-embodied-agi.github.io/TripwireAgent/">Tripwire</a> <a href="https://umass-embodied-agi.github.io/SyncWorld/">SyncWorld</a> <a href="https://miicheyang.github.io/vca/">VCA</a> <a href="https://www.merl.com/publications/docs/TR2024-043.pdf">RILA</a></div>
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
@@ -131,6 +131,32 @@
 
         <article class="publication-row">
           <div class="figure">
+            <a href="images/prime.webp"><img loading="lazy" decoding="async" src="images/previews/prime.webp" alt="PRIME reads a formula, computes a trajectory and draws the curve on a whiteboard with a robot arm"></a>
+          </div>
+          <div>
+            <h3><a href="https://umass-embodied-agi.github.io/PRIME/">Scaling Robotic Problem Solving Agents through RL in Programmable Physical Worlds</a></h3>
+            <p class="byline">Xiaowen Qiu<sup>‡</sup>, Qinhong Zhou<sup>‡</sup>, Diyi Hu, Keyue Jiang, <strong>Zeyuan Yang</strong>, <a href="https://yyuncong.github.io/">Yuncong Yang</a>, <a href="https://jiabenchen.github.io/">Jiaben Chen</a>, Hongxin Zhang, Chunru Lin, Aneesh Sathe, Yian Wang, Sunli Chen, David Held, Jiajun Wu, Thomas L. Griffiths, Yejin Choi, Wojciech Matusik, Joshua B. Tenenbaum, Hanqing Zeng, <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a></p>
+            <p class="venue"><em>arXiv preprint</em>, 2026</p>
+            <p class="description">PRIME trains robot agents with multi-turn reinforcement learning. Agents write and run Python to inspect a scene, plan a motion and adjust their actions based on what happens next.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2612.33800">Paper</a> | <a href="https://umass-embodied-agi.github.io/PRIME/">Project</a> | <a href="https://github.com/UMass-Embodied-AGI/PRIME">Code</a></div>
+          </div>
+        </article>
+
+        <article class="publication-row">
+          <div class="figure">
+            <a href="images/kaleido.webp"><img loading="lazy" decoding="async" src="images/previews/kaleido.webp" alt="Viewers react to different moments in a pet video, alongside a breakdown of OpenSocial-Bench"></a>
+          </div>
+          <div>
+            <h3><a href="https://umass-embodied-agi.github.io/Kaleido/">Hearing the Crowd Before It Speaks: Open-Ended Social Response Generation from Videos</a></h3>
+            <p class="byline">Ruiqi Yang, Qinhong Zhou, Fnu Mayank, Xing Jing, <a href="https://jiabenchen.github.io/">Jiaben Chen</a>, <strong>Zeyuan Yang</strong>, Jianbo Shi, <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a></p>
+            <p class="venue"><em>arXiv preprint</em>, 2026</p>
+            <p class="description">Kaleido maps the different perspectives a video can elicit before generating viewer comments. OpenSocial-Bench measures how well those comments cover real audience reactions.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2612.33521">Paper</a> | <a href="https://umass-embodied-agi.github.io/Kaleido/">Project</a> | <a href="https://github.com/UMass-Embodied-AGI/Kaleido">Code</a></div>
+          </div>
+        </article>
+
+        <article class="publication-row">
+          <div class="figure">
             <a href="https://arxiv.org/abs/2611.27182"><img loading="lazy" decoding="async" src="images/previews/tripwire-teaser.webp" alt="TRIP monitors robot-policy execution and interrupts it when a human disturbance requires the agent to respond"></a>
           </div>
           <div>
@@ -138,7 +164,7 @@
             <p class="byline">Sunli Chen<sup>‡</sup>, Yun Zong<sup>‡</sup>, Qinhong Zhou, Xiaowen Qiu, <a href="https://jiabenchen.github.io/">Jiaben Chen</a>, <strong>Zeyuan Yang</strong>, <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a></p>
             <p class="venue"><em>In submission</em>, 2026</p>
             <p class="description">We introduce TRIP, an event-driven robot-agent harness that lets agents program and update tripwires to interrupt running robot policies when human disturbances require a response.</p>
-            <div class="links"><a href="https://arxiv.org/abs/2611.27182">Paper</a></div>
+            <div class="links"><a href="https://arxiv.org/abs/2611.27182">Paper</a> | <a href="https://umass-embodied-agi.github.io/TripwireAgent/">Project</a> | <a href="https://github.com/UMass-Embodied-AGI/TripwireAgent">Code</a></div>
           </div>
         </article>
 
@@ -222,14 +248,14 @@
 
         <article class="publication-row selected-paper">
           <div class="figure">
-            <a href="images/VCA.jpg"><img loading="lazy" decoding="async" src="images/previews/VCA.webp" alt="VCA: Video Curious Agent for Long Video Understanding figure"></a>
+            <a href="https://miicheyang.github.io/vca/"><img loading="lazy" decoding="async" src="images/previews/VCA.webp" alt="VCA: Video Curious Agent for Long Video Understanding figure"></a>
           </div>
           <div>
-            <h3><a href="https://arxiv.org/abs/2412.10471">VCA: Video Curious Agent for Long Video Understanding</a></h3>
+            <h3><a href="https://miicheyang.github.io/vca/">VCA: Video Curious Agent for Long Video Understanding</a></h3>
             <p class="byline"><strong>Zeyuan Yang</strong><sup>‡</sup>, <a href="https://chendl02.github.io/">Delin Chen<sup>‡</sup></a>, <a href="https://openreview.net/profile?id=~Xueyang_Yu1">Xueyang Yu</a>, <a href="https://maohaos2.github.io/Maohao/">Maohao Shen</a>, <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a></p>
             <p class="venue"><em>ICCV</em>, 2025</p>
-            <p class="description">In this work, we introduce VCA, a curiosity-driven video agent with self-exploration capability, which autonomously navigates video segments and efficiently builds a comprehensive understanding of complex video sequences.</p>
-            <div class="links"><a href="https://arxiv.org/abs/2412.10471">Paper</a> | <a href="https://vis-www.cs.umass.edu/vca-website/">Project</a></div>
+            <p class="description">VCA searches a long video by scoring segments against a question, taking a closer look at promising moments and keeping useful frames in memory.</p>
+            <div class="links"><a href="https://arxiv.org/abs/2412.10471">Paper</a> | <a href="https://miicheyang.github.io/vca/">Project</a> | <a href="https://github.com/UMass-Embodied-AGI/VCA">Code</a></div>
           </div>
         </article>
 
@@ -280,11 +306,11 @@
             <a href="images/RILA.jpg"><img loading="lazy" decoding="async" src="images/previews/RILA.webp" alt="RILA: Reflective and Imaginative Language Agent for Zero-Shot Semantic Audio-Visual Navigation figure"></a>
           </div>
           <div>
-            <h3><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_RILA_Reflective_and_Imaginative_Language_Agent_for_Zero-Shot_Semantic_Audio-Visual_CVPR_2024_paper.pdf">RILA: Reflective and Imaginative Language Agent for Zero-Shot Semantic Audio-Visual Navigation</a></h3>
+            <h3><a href="https://www.merl.com/publications/docs/TR2024-043.pdf">RILA: Reflective and Imaginative Language Agent for Zero-Shot Semantic Audio-Visual Navigation</a></h3>
             <p class="byline"><strong>Zeyuan Yang</strong><sup>‡</sup>, <a href="https://jiagengliu02.github.io/">Jiageng Liu<sup>‡</sup></a>, <a href="https://peihaochen.github.io/">Peihao Chen</a>, <a href="https://users.cecs.anu.edu.au/~cherian/">Anoop Cherian</a>, <a href="https://www.merl.com/people/tmarks">Tim K. Marks</a>, <a href="https://www.jonathanleroux.org/">Jonathan Le Roux</a>, <a href="https://people.csail.mit.edu/ganchuang/">Chuang Gan</a></p>
             <p class="venue"><em>CVPR</em>, 2024</p>
             <p class="description">In this work, we propose RILA, a reflective and imaginative agent for zero-shot semantic audio-visual navigation.</p>
-            <div class="links"><a href="https://openaccess.thecvf.com/content/CVPR2024/papers/Yang_RILA_Reflective_and_Imaginative_Language_Agent_for_Zero-Shot_Semantic_Audio-Visual_CVPR_2024_paper.pdf">Paper</a></div>
+            <div class="links"><a href="https://www.merl.com/publications/docs/TR2024-043.pdf">Paper</a></div>
           </div>
         </article>
 
