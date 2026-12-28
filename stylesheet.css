@@ -28,27 +28,28 @@ body {
   position: relative;
   isolation: isolate;
   margin: 0;
-  background: var(--paper);
+  background: radial-gradient(ellipse 65% 58% at 77% 35%, #f6e5cd, transparent) center top / 100% 600px no-repeat, var(--paper);
   color: var(--text);
   font: 400 16px/1.62 "DM Sans", Arial, sans-serif;
 }
 body::before, body::after {
   content: "";
   position: absolute;
-  inset: 0 0 auto;
-  height: clamp(610px, 50vw, 950px);
+  --size: clamp(130px, 23vw, 410px);
+  inset: 0 auto auto 0;
+  width: min(var(--size), (100% - var(--width) + var(--size)) / 2);
+  height: calc(var(--size) * 520 / 360);
   z-index: -1;
   pointer-events: none;
-  background: url(images/light.svg) center top / 100% 100% no-repeat;
-  mask-image: linear-gradient(black 10%, transparent 94%);
-  opacity: .45;
+  background: url(images/margin.svg) right top / var(--size) auto no-repeat;
+  opacity: .42;
 }
 body::after {
-  inset: auto 0 0;
-  height: 420px;
+  inset: auto 0 0 auto;
   transform: rotate(180deg);
-  opacity: .21;
+  opacity: .23;
 }
+main { overflow: clip }
 header, footer, section { width: var(--width); margin-inline: auto }
 a { color: var(--link); text-decoration: none }
 a:hover, summary:hover { color: var(--link); text-decoration: underline; text-underline-offset: .22em }
@@ -97,7 +98,20 @@ h1 {
   line-height: 1;
   padding-top: .09em;
 }
-.portrait { grid-area: portrait; align-self: center; border-radius: 50% }
+.portrait { position: relative; grid-area: portrait; align-self: center; border-radius: 50% }
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  width: 217%;
+  opacity: .83;
+  aspect-ratio: 4 / 3;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: url(images/print.svg) center / contain no-repeat;
+}
 .portrait img { width: 100%; height: auto; border-radius: inherit }
 .intro { grid-area: intro; font-size: 16.5px; line-height: 1.6 }
 .intro p { text-wrap: pretty }
@@ -209,8 +223,8 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
-  body::before { height: 385px }
-  body::after { height: 260px }
+  body::before, body::after { opacity: .23 }
+  .portrait::before { width: 193% }
   header { gap: 10px; min-height: 58px; font-size: clamp(11px, 3.1vw, 14px) }
   nav { flex: 1; justify-content: space-between; gap: 4px }
   nav a { padding: 8px 0 }
