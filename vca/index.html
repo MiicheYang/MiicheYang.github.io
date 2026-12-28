@@ -10,7 +10,7 @@
   <meta property="og:url" content="https://miicheyang.github.io/vca/">
   <meta name="theme-color" content="#faf8f1">
   <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=tree1">
 </head>
 <body>
   <a class="skip" href="#method">Skip to method</a>
@@ -74,34 +74,57 @@
     </div>
     <section id="method">
       <p class="number">01 &nbsp; — &nbsp; Method</p>
-      <h2>Where should the agent look next?</h2>
-      <p class="lead">VCA starts with a few frames from across the video. At each step, it can search a shorter interval, revisit an earlier one or answer the question.</p>
+      <h2>A tree search through time.</h2>
+      <p class="lead">The full video is the root. Each gap between sampled frames becomes a branch. VCA can follow a promising branch, return to an earlier one or stop when it has enough evidence.</p>
       <div class="flow">
         <div class="steps" role="group" aria-label="Highlight a search step">
-          <button type="button" aria-pressed="true"><b>Score the gaps</b>VCA scores each interval for relevance to the question. The middle interval scores highest at 0.8.</button>
-          <button type="button" aria-pressed="false"><b>Look closer</b>The agent samples new frames inside the chosen interval. A second pass narrows the search to the interval scored 0.9.</button>
-          <button type="button" aria-pressed="false"><b>Answer from memory</b>A fixed-size buffer keeps the most useful frames across rounds. Once the evidence is sufficient, the agent answers.</button>
+          <button type="button" aria-pressed="true"><b>Score the branches</b>Four frames split the video into three intervals. A reward model scores each one for relevance to the question.</button>
+          <button type="button" aria-pressed="false"><b>Expand a branch</b>VCA chooses the interval scored 0.8 and samples inside it. The other branches stay available for later searches.</button>
+          <button type="button" aria-pressed="false"><b>Stop and answer</b>VCA explores the 0.9 branch and finds the missing detail. It answers using the most relevant frames saved across the search.</button>
         </div>
         <figure>
           <div class="row active">
+            <div class="root">Full video</div>
             <div class="strip"><img src="frames/1.webp" alt="A man faces a wall"><img src="frames/2.webp" alt="Two people in the room"><img src="frames/3.webp" alt="A woman at a desk"><img src="frames/4.webp" alt="The man returns"></div>
-            <div class="scores"><span>0.3</span><strong>0.8</strong><span>0.5</span></div>
+            <div class="branches">
+              <svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M300 0V8 Q300 22 280 22 H84 Q66 22 66 40 V48 M300 8 Q300 22 320 22 H516 Q534 22 534 40 V48"/>
+                <path d="M300 0V90" class="route"/>
+              </svg>
+              <span>0.3</span><strong>0.8</strong><span>0.5</span>
+            </div>
           </div>
           <div class="row">
             <div class="strip"><img src="frames/5.webp" alt="A man looks down"><img src="frames/6.webp" alt="A desk and papers"><img src="frames/7.webp" alt="The woman is seated"><img src="frames/8.webp" alt="A wider view of the room"></div>
-            <div class="scores"><span>0.4</span><strong>0.9</strong><span>0.1</span></div>
+            <div class="branches">
+              <svg viewBox="0 0 600 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M300 0V8 Q300 22 280 22 H84 Q66 22 66 40 V48 M300 8 Q300 22 320 22 H516 Q534 22 534 40 V48"/>
+                <path d="M300 0V90" class="route"/>
+              </svg>
+              <span>0.4</span><strong>0.9</strong><span>0.1</span>
+            </div>
           </div>
           <div class="row">
             <div class="strip"><img src="frames/9.webp" alt="Portrait sketches"><img src="frames/10.webp" alt="A woman at a desk in front of a wall of sketches"><img src="frames/11.webp" alt="She holds up her drawing"><img src="frames/12.webp" alt="She looks back at the desk"></div>
+            <div class="leaf">Answer</div>
           </div>
-          <figcaption>Search trace from <a href="https://arxiv.org/pdf/2412.10471#page=3" target="_blank" rel="noopener">Figure 3 ↗</a> · Orange marks the selected interval.</figcaption>
+          <figcaption>Search trace from <a href="https://arxiv.org/pdf/2412.10471#page=3" target="_blank" rel="noopener">Figure 3 ↗</a> · Orange shows the search path.</figcaption>
         </figure>
       </div>
     </section>
     <section id="demo">
       <p class="number">02 &nbsp; — &nbsp; Demo</p>
-      <h2>Follow one question through a video.</h2>
-      <video controls playsinline preload="none" width="1280" height="720" poster="poster.webp" src="demo.mp4" aria-label="VCA search demonstration, 92 seconds"></video>
+      <h2>Finding the decisive moment.</h2>
+      <video controls playsinline preload="none" width="1920" height="1080" poster="poster.webp?v=tree1" src="demo.mp4?v=tree1" aria-label="VCA follows two branches to answer a question about a race, 40 seconds"></video>
+      <div class="chapters" role="group" aria-label="Jump to a moment in the demo">
+        <button data-time="0">00:00 <span>Question</span></button>
+        <button data-time="6">00:06 <span>Score</span></button>
+        <button data-time="15">00:15 <span>Expand</span></button>
+        <button data-time="23">00:23 <span>Memory</span></button>
+        <button data-time="30">00:30 <span>Evidence</span></button>
+        <button data-time="34">00:34 <span>Answer</span></button>
+      </div>
+      <p class="credit">Example footage from <cite>Cars</cite> (2006), Disney / Pixar.</p>
     </section>
     <section id="results">
       <p class="number">03 &nbsp; — &nbsp; Results</p>
@@ -139,6 +162,19 @@
       steps.forEach((item, i) => item.setAttribute('aria-pressed', i === index))
       rows.forEach((row, i) => row.classList.toggle('active', i === index))
     }))
+    const video = document.querySelector('video')
+    const chapters = document.querySelectorAll('.chapters button')
+    chapters.forEach(button => button.addEventListener('click', () => {
+      video.currentTime = Number(button.dataset.time)
+      video.play()
+    }))
+    video.addEventListener('timeupdate', () => {
+      chapters.forEach((button, i) => {
+        const current = video.currentTime >= button.dataset.time &&
+          (!chapters[i + 1] || video.currentTime < chapters[i + 1].dataset.time)
+        button.setAttribute('aria-current', current)
+      })
+    })
     const copy = document.querySelector('.citation button')
     copy.addEventListener('click', async () => {
       const code = document.querySelector('code')
