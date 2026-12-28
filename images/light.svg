@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 800" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="peach" x1="0" y1=".3" x2=".83" y2=".5">
+      <stop stop-color="#ee9771"/>
+      <stop offset=".4" stop-color="#f8cda1"/>
+      <stop offset="1" stop-color="#ffeecb" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="rose" x1=".16" y1=".65" x2=".59" y2="0">
+      <stop stop-color="#f99482" stop-opacity="0"/>
+      <stop offset=".67" stop-color="#edafb6"/>
+      <stop offset="1" stop-color="#d6a8c7"/>
+    </linearGradient>
+    <linearGradient id="lilac" x1=".36" y1=".82" x2=".84" y2=".1">
+      <stop stop-color="#fff2f1" stop-opacity="0"/>
+      <stop offset=".6" stop-color="#b9b7e7"/>
+      <stop offset="1" stop-color="#8c9dd8"/>
+    </linearGradient>
+    <linearGradient id="mint" x1=".25" y1=".66" x2="1" y2=".5">
+      <stop stop-color="#c6e4d9" stop-opacity="0"/>
+      <stop offset=".47" stop-color="#a3e1db"/>
+      <stop offset="1" stop-color="#5da6bd"/>
+    </linearGradient>
+    <linearGradient id="glint" x1=".15" y1=".5" x2="1" y2=".6">
+      <stop stop-color="#ffe6ba" stop-opacity="0"/>
+      <stop offset=".64" stop-color="#ffdda3"/>
+      <stop offset=".85" stop-color="#ffd0bd"/>
+      <stop offset="1" stop-color="#f4acc1"/>
+    </linearGradient>
+    <filter id="haze" x="-.6" y="-.6" width="2.2" height="2.2" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="55"/>
+    </filter>
+    <filter id="soft" x="-.2" y="-.3" width="1.4" height="1.6" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="14"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".62" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="paper" width="196" height="196" patternUnits="userSpaceOnUse">
+      <rect width="196" height="196" filter="url(#grain)"/>
+    </pattern>
+    <linearGradient id="saffron" x1="0" y1=".5" x2="1" y2=".28">
+      <stop stop-color="#f8bb7a"/>
+      <stop offset=".65" stop-color="#fff3c6" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff5d9" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#haze)">
+    <path fill="url(#peach)" d="M-150 690C260 331 122 82 937 -18L-50 -125Z"/>
+    <path fill="url(#rose)" opacity=".64" d="M-130 460C372 292 303 25 764 -20L-70 -135Z"/>
+    <path fill="url(#lilac)" d="M655 -200C1208 42 887 428 1790 614L1800 -100Z"/>
+    <path fill="url(#mint)" d="M748 400C1054 23 1351 409 1667 -124L1784 592Z"/>
+  </g>
+  <path fill="url(#peach)" opacity=".65" d="M-70 545C112 405 190 34 696 -31H-60Z"/>
+  <path fill="url(#saffron)" d="M-70 362C195 198 28 140 661 -46C174 164 201 270 -73 584Z"/>
+  <path filter="url(#soft)" fill="#fffaf4" opacity=".94" d="M-35 306C221 278 197 42 678 -72C255 48 313 266 -40 530Z"/>
+  <path fill="url(#rose)" opacity=".52" d="M-10 186C157 136 343 -27 672 -16L-25 -110Z"/>
+  <path fill="url(#lilac)" opacity=".72" d="M595 -80C1215 -23 936 364 1670 398L1700 -135Z"/>
+  <path fill="url(#mint)" d="M727 614C1197 82 1219 471 1647 -34L1673 936L532 931Z"/>
+  <path fill="#fffcf9" opacity=".42" d="M800 409C1226 154 1430 249 1656 -58L1694 88C1372 282 1219 150 800 409Z"/>
+  <path filter="url(#soft)" fill="url(#glint)" d="M977 775C1502 198 1474 527 1700 110L1747 339Q1596 337 1455 501Z"/>
+  <path fill="url(#glint)" opacity=".65" d="M1106 691C1446 454 1591 341 1656 157L1619 298Q1495 505 1106 691Z"/>
+  <path fill="#fffdf7" opacity=".69" filter="url(#soft)" d="M681 352C1091 31 1289 299 1667 22C1257 362 1233 79 681 352Z"/>
+  <rect width="1600" height="800" fill="url(#paper)" opacity=".45" style="mix-blend-mode:soft-light"/>
+</svg>
