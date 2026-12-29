@@ -22,13 +22,13 @@
 :root {
   --paper: #faf3e4;
   --width: min(1080px, 87%);
-  --ink: #112d48;
+  --ink: #142d43;
   --text: #292923;
   --slate: #605648;
   --link: #205476;
   --line: #d6c8af;
   --serif: Newsreader, Georgia, serif;
-  --red: #99381e;
+  --red: #8c301c;
   background: var(--paper);
   scroll-padding-top: 22px;
 }
@@ -74,13 +74,25 @@ header, nav, .social, .social a, .section-head, footer {
 header {
   min-height: 80px;
   gap: clamp(18px, 2.4vw, 32px);
-  font: 580 18px/1.4 var(--serif);
+  font: 600 18px/1.4 var(--serif);
 }
 header a, .social a { color: var(--ink) }
 nav { gap: inherit }
 .cv { color: var(--red); white-space: nowrap }
 section { padding: 42px 0 }
-section + section { border-top: 3px double #a9977a }
+section + section {
+  position: relative;
+  border-top: 3px double #9d855f;
+}
+section + section::before {
+  content: "";
+  position: absolute;
+  inset: -13px 0 auto;
+  margin: auto;
+  width: 84px;
+  height: 24px;
+  background: url(images/ornament.svg) center / 82% auto no-repeat, var(--paper) url(images/fibres.svg);
+}
 .hero {
   display: grid;
   grid-template-columns: 62% 26%;
@@ -95,27 +107,33 @@ h1 {
   grid-area: name;
   font-size: clamp(54px, 7vw, 94px);
   letter-spacing: -.039em;
-  font-weight: 540;
+  font-weight: 590;
   line-height: .98;
   padding-top: .08em;
   margin-left: -.035em;
 }
 .portrait { grid-area: portrait; align-self: center; margin-top: 52px; border-radius: 50% }
 .portrait img { width: 100%; height: auto; aspect-ratio: 1; border-radius: inherit }
-.intro { grid-area: intro; font-size: 16.5px; line-height: 1.62 }
+.intro { grid-area: intro; font: 425 19px/1.48 var(--serif) }
+.intro p:first-child::first-letter {
+  float: left;
+  font: 610 3.05em/.8 var(--serif);
+  color: var(--red);
+  padding: .13em .08em 0 0;
+}
 .intro p { text-wrap: pretty }
 .intro p + p { margin-top: 12px }
 .intro p a, .updates a { font-weight: 550 }
-.social { grid-area: links; gap: 26px; font-size: 14px; font-weight: 560; flex-wrap: wrap }
+.social { grid-area: links; gap: 26px; font: 580 16px/1.5 var(--serif); flex-wrap: wrap }
 .social a { gap: 7px }
 .social svg { width: 18px; fill: none; stroke: var(--link); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
 .split { display: grid; grid-template-columns: 25% minmax(0, 1fr) }
 #news { padding-block: 35px 32px }
 .updates li { display: grid; grid-template-columns: 96px 1fr; align-items: baseline }
 .updates li + li { margin-top: 10px }
-.updates { font-size: 15.5px }
+.updates { font: 430 18px/1.48 var(--serif) }
 time { font: italic 480 17px/1.5 var(--serif); color: var(--slate) }
-summary { cursor: pointer; font-size: 14px; color: var(--link); font-weight: 600; width: fit-content; margin-top: 14px; list-style: none }
+summary { cursor: pointer; font: italic 570 17px/1.5 var(--serif); color: var(--link); width: fit-content; margin-top: 14px; list-style: none }
 summary::-webkit-details-marker { display: none }
 summary::after { content: ""; display: inline-block; margin: 0 0 3px 9px; width: 6px; height: 6px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
 details[open] summary::after { transform: rotate(225deg); margin-bottom: 0 }
@@ -124,9 +142,9 @@ details ul { margin-top: 16px }
 .directions { margin-top: 28px }
 .directions article {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 110px 1fr;
   grid-template-areas: "print title" "print intro" "projects projects";
-  gap: 3px 18px;
+  gap: 6px 28px;
   align-items: center;
 }
 .directions article + article { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
@@ -140,8 +158,14 @@ details ul { margin-top: 16px }
 }
 .directions article:nth-child(2)::before { background-position: 54.5% 100% }
 .directions article:nth-child(3)::before { background-position: 95% 100% }
-.directions h3 { grid-area: title; font-size: 27px }
-.directions p { grid-area: intro; font-size: 15px; color: var(--slate) }
+.directions h3 { grid-area: title; font-size: 29px; font-weight: 560 }
+.directions p {
+  grid-area: intro;
+  max-width: 49em;
+  font: 425 18px/1.45 var(--serif);
+  text-wrap: pretty;
+}
+.directions em { display: block; color: var(--red); font-weight: 480; margin-bottom: 3px }
 .works { grid-area: projects; margin-top: 13px; font-size: 14px; font-weight: 620 }
 .works > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 20px }
 .works > div:has(> a:only-child) { grid-template-columns: 1fr }
@@ -190,7 +214,7 @@ details ul { margin-top: 16px }
 #publications { padding-bottom: 16px }
 .figure { display: grid; align-items: center; justify-items: center; gap: 5px }
 .figure a, .figure img { width: 100% }
-.figure img { height: 190px; object-fit: contain }
+.figure img { height: 190px; object-fit: contain; mix-blend-mode: multiply }
 .figure video { width: 100%; aspect-ratio: 16/9; object-fit: contain }
 .figure:has(video + video) { grid-template-columns: 1fr 1fr }
 .figure video:not(:only-child) { aspect-ratio: 1 }
@@ -201,7 +225,7 @@ details ul { margin-top: 16px }
 sup { line-height: 0 }
 .venue { margin-top: 4px; color: var(--ink); font-weight: 590 }
 .venue em { font-style: normal }
-.description { margin-top: 8px }
+.description { margin-top: 10px; font: 430 17px/1.5 var(--serif); text-wrap: pretty }
 .links { margin-top: 8px; color: #b8bab1; word-spacing: 4px; font-size: 14px; font-weight: 600 }
 .split h3 { margin: 3px 0 12px }
 .split h3:not(:first-child) { margin-top: 28px }
@@ -239,12 +263,13 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   .portrait { margin-top: 0 }
   header { font-size: 16px; gap: 18px }
   .hero { padding-block: 44px }
-  .intro { font-size: 16px }
+  .intro { font-size: 18px }
   .social { gap: 13px; font-size: 13px }
   .social a { gap: 5px }
   .social svg { width: 16px }
   h2 { font-size: 33px }
-  .directions h3 { font-size: 24px }
+  .directions h3 { font-size: 26px }
+  .directions article { grid-template-columns: 92px 1fr; column-gap: 20px }
   .works > div { column-gap: 12px }
   .split { grid-template-columns: 29% minmax(0, 1fr) }
 }
@@ -276,16 +301,21 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
     padding-block: 28px;
   }
   h1 { font-size: min(11.3vw, 73px); align-self: center }
-  .intro { font-size: 15.5px }
+  .intro { font-size: 17.5px }
   .social { gap: 6px; justify-content: space-between; font-size: 14px; max-width: 375px }
   .split { grid-template-columns: 1fr; gap: 18px }
   section, #news { padding: 26px 0 }
-  .updates li { grid-template-columns: 80px 1fr; font-size: 15px }
-  time { font-size: 12px }
+  .updates li { grid-template-columns: 76px 1fr; font-size: 17px }
+  time { font-size: 14px }
   .directions { margin-top: 20px }
-  .directions article { grid-template-columns: 40px 1fr; column-gap: 10px }
-  .directions p { font-size: 14px }
-  .directions h3 { padding-top: 4px; font-size: clamp(20px,5vw,24px) }
+  .directions article {
+    grid-template-columns: 48px 1fr;
+    grid-template-areas: "print title" "intro intro" "projects projects";
+    gap: 10px 14px;
+  }
+  .directions p { font-size: 17px }
+  .works { margin-top: 4px }
+  .directions h3 { padding-top: 4px; font-size: clamp(22px,5.8vw,26px) }
   .works > div { grid-template-columns: 1fr }
   .works a { display: grid; grid-template-columns: 88px 1fr }
   .topics small { padding-inline: 6px }
@@ -303,7 +333,6 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   .works a { display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
   .social svg { display: none }
   header { font-size: 12px }
-  .directions article { grid-template-areas: "print title" "intro intro" "projects projects" }
   .section-head { align-items: start; flex-direction: column }
   footer { font-size: 12px }
   .pastimes button { font-size: 17px }
