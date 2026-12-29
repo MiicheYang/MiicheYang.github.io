@@ -166,18 +166,17 @@ details ul { margin-top: 16px }
   text-wrap: pretty;
 }
 .directions em { display: block; color: var(--red); font-weight: 480; margin-bottom: 3px }
-.works { grid-area: projects; margin-top: 13px; font-size: 14px; font-weight: 620 }
-.works > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 20px }
-.works > div:has(> a:only-child) { grid-template-columns: 1fr }
-.works > div + div { border-top: 1px solid #d9cbb4; margin-top: 11px; padding-top: 11px }
-.works a { display: flex; align-items: center; gap: 10px }
+.works { grid-area: projects; margin-top: 6px; font-size: 14px; font-weight: 620 }
+.works > div { display: flex; flex-wrap: wrap; gap: 6px 24px }
+.works > div + div { border-top: 1px solid #d9cbb4; margin-top: 6px; padding-top: 6px }
+.works a { display: flex; align-items: center; gap: 7px; max-width: 100% }
 .works a > span:first-child { white-space: nowrap }
 .works a:hover { text-decoration: none }
 .works a:hover > span:first-child { text-decoration: underline; text-underline-offset: .22em }
 .works a > span:first-child::after { content: " ↗"; font-size: .9em }
 .topics { display: flex; flex-wrap: wrap; gap: 4px }
 .topics small {
-  padding: 2px 7px;
+  padding: 2px 5px;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
@@ -270,11 +269,13 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   h2 { font-size: 33px }
   .directions h3 { font-size: 26px }
   .directions article { grid-template-columns: 92px 1fr; column-gap: 20px }
-  .works > div { column-gap: 12px }
   .split { grid-template-columns: 29% minmax(0, 1fr) }
 }
-@media (min-width: 761px) and (max-width: 1220px) {
-  .works a:not(:only-child) { flex-direction: column; align-items: flex-start; gap: 5px }
+@media (min-width: 1120px) {
+  .directions article { grid-template-areas: "print title" "print intro" ". projects" }
+}
+@media (max-width: 1119px) {
+  .works > div { column-gap: 18px }
   .topics small { padding-inline: 4px }
 }
 @media (max-width: 760px) {
@@ -314,11 +315,8 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
     gap: 10px 14px;
   }
   .directions p { font-size: 17px }
-  .works { margin-top: 4px }
+  .works { margin-top: 0 }
   .directions h3 { padding-top: 4px; font-size: clamp(22px,5.8vw,26px) }
-  .works > div { grid-template-columns: 1fr }
-  .works a { display: grid; grid-template-columns: 88px 1fr }
-  .topics small { padding-inline: 6px }
   .section-head { gap: 10px; flex-wrap: wrap; margin: 0 }
   .section-head h2 { font-size: clamp(26px, 7vw, 33px) }
   .switch button { font-size: 16px; padding: 6px 9px }
@@ -329,8 +327,15 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   .history li { display: flex; flex-direction: column }
   .history span { margin: 2px 0 }
 }
+@media (max-width: 540px) {
+  .works a { display: grid; grid-template-columns: 86px 1fr }
+}
+@media (max-width: 355px) {
+  .works a { grid-template-columns: 82px 1fr; font-size: 13px; gap: 6px }
+  .topics { gap: 3px }
+  .topics small { font-size: 11px; padding-inline: 3px }
+}
 @media (max-width: 375px) {
-  .works a { display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
   .social svg { display: none }
   header { font-size: 12px }
   .section-head { align-items: start; flex-direction: column }
