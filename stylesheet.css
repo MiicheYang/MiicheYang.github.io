@@ -136,8 +136,8 @@ details ul { margin-top: 16px }
 .directions article { display: flex; flex-direction: column; align-items: start; padding: 0 clamp(22px,3vw,44px) }
 @media (min-width: 761px) {
   @supports (grid-template-rows: subgrid) {
-    .directions article { display: grid; grid-template-rows: subgrid; grid-row: span 7 }
-    .directions .works { display: grid; grid-template-rows: subgrid; grid-row: span 4; margin-top: 0; align-items: start }
+    .directions article { display: grid; grid-template-rows: subgrid; grid-row: span 5 }
+    .directions .works { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: start }
   }
 }
 .directions article:first-child { padding-left: 0 }
@@ -145,12 +145,26 @@ details ul { margin-top: 16px }
 .directions article + article { border-left: 1px solid var(--line) }
 .directions svg { color: #21575b; width: 62px; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none; margin-bottom: 15px }
 .directions p { margin: 10px 0 16px; max-width: 35ch; font-size: 15px }
-.works { margin: auto 0 0; font-size: 14px; font-weight: 650 }
-.works dt { font-size: 12px; font-weight: 550; color: var(--slate) }
-.works dd { display: flex; flex-wrap: wrap; gap: 3px 14px; margin: 2px 0 0 }
-.works dd + dt { margin-top: 10px }
-.works a { white-space: nowrap }
-.works a::after { content: " ↗"; font-size: .9em }
+.works { width: 100%; font-size: 14px; font-weight: 650 }
+.works > div { display: grid; gap: 7px }
+.works > div + div { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 11px }
+.works a { display: grid; grid-template-columns: 7em 1fr; align-items: center }
+.works a:hover { text-decoration: none }
+.works a:hover span { text-decoration: underline; text-underline-offset: .22em }
+.works span::after { content: " ↗"; font-size: .9em }
+.works small {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+  color: #275d59;
+  background: #e3f0eb;
+}
+.directions article:nth-child(2) small { color: #814828; background: #f7eade }
+.directions article:nth-child(3) small { color: #43547d; background: #e8ecf6 }
 
 .section-head { margin-bottom: 12px }
 .switch { border-bottom: 1px solid var(--line); white-space: nowrap }
@@ -230,6 +244,7 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   h2 { font-size: 33px }
   .directions h3 { font-size: 21px }
   .directions article { padding-inline: 19px }
+  .works a { font-size: 13px }
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }

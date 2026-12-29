@@ -10,7 +10,7 @@
   <link rel="icon" href="images/favicon/bear.ico">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=20261228d">
+  <link rel="stylesheet" href="stylesheet.css?v=20261229">
 </head>
 <body>
   <a class="skip" href="#main" target="_self">Skip to content</a>
@@ -80,12 +80,17 @@
           </svg>
           <h3>Multimodal models<br> &amp; post-training</h3>
           <p>Studying how vision-language models perceive, reason and interpret videos, and improving them through post-training.</p>
-          <dl class="works">
-            <dt>First author</dt>
-            <dd><a href="https://arxiv.org/abs/2610.21380">PARA</a> <a href="https://arxiv.org/abs/2606.04264">UniCanvas</a> <a href="https://vlm-mirage.github.io/">Mirage</a></dd>
-            <dt>Co-author</dt>
-            <dd><a href="https://umass-embodied-agi.github.io/Kaleido/">Kaleido</a> <a href="https://arxiv.org/abs/2609.30130">SVGLM</a></dd>
-          </dl>
+          <div class="works">
+            <div role="group" aria-label="First author">
+              <a href="https://arxiv.org/abs/2610.21380"><span>PARA</span> <small>VLM post-training</small></a>
+              <a href="https://arxiv.org/abs/2606.04264"><span>UniCanvas</span> <small>Text &amp; image generation</small></a>
+              <a href="https://vlm-mirage.github.io/"><span>Mirage</span> <small>Latent visual reasoning</small></a>
+            </div>
+            <div role="group" aria-label="Co-author">
+              <a href="https://umass-embodied-agi.github.io/Kaleido/"><span>Kaleido</span> <small>Audience reactions</small></a>
+              <a href="https://arxiv.org/abs/2609.30130"><span>SVGLM</span> <small>Reasoning with SVG</small></a>
+            </div>
+          </div>
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
@@ -97,12 +102,18 @@
           </svg>
           <h3>Embodied agents<br> in the real world</h3>
           <p>Building agents that explore unfamiliar spaces, write code to control robots and adapt when people intervene.</p>
-          <dl class="works">
-            <dt>First author</dt>
-            <dd><a href="https://miicheyang.github.io/athena-nav/">ATHENA</a> <a href="https://miicheyang.github.io/vca/">VCA</a> <a href="https://www.merl.com/publications/docs/TR2024-043.pdf">RILA</a></dd>
-            <dt>Co-author</dt>
-            <dd><a href="https://umass-embodied-agi.github.io/PRIME/">PRIME</a> <a href="https://umass-embodied-agi.github.io/TripwireAgent/">Tripwire</a> <a href="https://umass-embodied-agi.github.io/SyncWorld/">SyncWorld</a></dd>
-          </dl>
+          <div class="works">
+            <div role="group" aria-label="First author">
+              <a href="https://miicheyang.github.io/athena-nav/"><span>ATHENA</span> <small>Navigation harness</small></a>
+              <a href="https://miicheyang.github.io/vca/"><span>VCA</span> <small>Long-video search</small></a>
+              <a href="https://www.merl.com/publications/docs/TR2024-043.pdf"><span>RILA</span> <small>Audio-visual navigation</small></a>
+            </div>
+            <div role="group" aria-label="Co-author">
+              <a href="https://umass-embodied-agi.github.io/PRIME/"><span>PRIME</span> <small>Robot learning (RL)</small></a>
+              <a href="https://umass-embodied-agi.github.io/TripwireAgent/"><span>Tripwire</span> <small>Robot replanning</small></a>
+              <a href="https://umass-embodied-agi.github.io/SyncWorld/"><span>SyncWorld</span> <small>World models</small></a>
+            </div>
+          </div>
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
@@ -112,10 +123,11 @@
           </svg>
           <h3>Real-time multimodal<br> duplex interaction</h3>
           <p>Using live audio and video to help assistants decide when to listen, speak or interrupt.</p>
-          <dl class="works">
-            <dt>First author</dt>
-            <dd><a href="https://arxiv.org/abs/2612.37717">Bandera</a></dd>
-          </dl>
+          <div class="works">
+            <div role="group" aria-label="First author">
+              <a href="https://arxiv.org/abs/2612.37717"><span>Bandera</span> <small>Audio-visual turn-taking</small></a>
+            </div>
+          </div>
         </article>
       </div>
     </section>
