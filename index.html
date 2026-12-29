@@ -7,14 +7,15 @@
   <meta name="description" content="Zeyuan Yang, PhD student at University of Massachusetts Amherst. Research on multimodal foundation models, embodied agents and real-time full-duplex interaction.">
   <meta name="author" content="Zeyuan Yang">
   <base target="_blank">
-  <link rel="icon" href="images/favicon/bear.ico">
+  <link rel="icon" href="images/folio.svg">
   <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="stylesheet.css?v=20261229b">
+  <link rel="stylesheet" href="stylesheet.css?v=20261229c">
 </head>
 <body>
   <a class="skip" href="#main" target="_self">Skip to content</a>
   <header>
+    <img class="folio" src="images/folio.svg" width="42" height="34" alt="">
     <nav aria-label="Main">
       <a href="#news" target="_self">News</a>
       <a href="#research" target="_self">Research</a>
@@ -27,7 +28,7 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="name">
-      <h1 id="name">Zeyuan Yang</h1>
+      <h1 id="name">Zeyuan <em>Yang</em></h1>
       <a class="portrait" href="images/profile/selfie-sg.jpg" aria-label="View full portrait of Zeyuan Yang">
         <img fetchpriority="high" src="images/previews/selfie-sg.webp" width="560" height="560" alt="Zeyuan Yang">
       </a>
@@ -72,19 +73,16 @@
       <div class="directions">
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
-            <rect x="3" y="4" width="43" height="30" rx="2.5"/>
-            <path d="M9 40h41a2 2 0 0 0 2-2V10M15 46h41a2 2 0 0 0 2-2V16"/>
-            <circle cx="30" cy="14" r="5.3" fill="#d97142" stroke="none"/>
-            <path fill="#adcdc4" d="m3 27 12-11 12 10 9-7 10 8v5q0 2-2 2H5q-2 0-2-2Z"/>
-            <path d="m17 34 10-8 10 8"/>
+            <path d="m4 16 19-12h35L39 16Zm0 8h35l19-12M4 32h35l19-12M4 40h35l19-12"/>
+            <path d="M10 12h34m-28-4h34"/>
           </svg>
-          <h3>Multimodal models<br> &amp; post-training</h3>
-          <p>Studying how vision-language models perceive, reason and interpret videos, and improving them through post-training.</p>
+          <h3>Multimodal models</h3>
+          <p>Post-training for visual reasoning.</p>
           <div class="works">
             <div role="group" aria-label="First author">
               <a href="https://arxiv.org/abs/2610.21380"><span>PARA</span> <span class="topics"><small>VLM</small> <small>Post-training</small> <small>Distillation</small></span></a>
-              <a href="https://arxiv.org/abs/2606.04264"><span>UniCanvas</span> <span class="topics"><small>Diffusion</small> <small>Text</small> <small>Image generation</small></span></a>
-              <a href="https://vlm-mirage.github.io/"><span>Mirage</span> <span class="topics"><small>VLM</small> <small>Visual reasoning</small> <small>Latent tokens</small></span></a>
+              <a href="https://arxiv.org/abs/2606.04264"><span>UniCanvas</span> <span class="topics"><small>Diffusion</small> <small>Text</small> <small>Images</small></span></a>
+              <a href="https://vlm-mirage.github.io/"><span>Mirage</span> <span class="topics"><small>VLM</small> <small>Reasoning</small> <small>Latent tokens</small></span></a>
             </div>
             <div role="group" aria-label="Co-author">
               <a href="https://umass-embodied-agi.github.io/Kaleido/"><span>Kaleido</span> <span class="topics"><small>VLM</small> <small>Social media</small></span></a>
@@ -94,14 +92,11 @@
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
-            <path fill="#d8e6df" d="m2 42 16-26 7 11 12-20 23 35Z"/>
-            <path fill="#90b7b1" d="M37 7 27 32l10 10h23Z"/>
-            <path d="m16 42 9-15M37 7v-5"/>
-            <path stroke="none" fill="#d97142" d="M37 1h14l-4 3 4 3H37Z"/>
-            <path stroke-dasharray="2 3.6" d="M4 46c3-6 17 0 26-6s-8-7 0-13 13-7 9-13"/>
+            <path d="M3 41V30l18-10v11L38 21V10L57 1v11L38 22M3 41l18-10m0-11 17-10M21 31v10l17-10v-9m0 9 19-10V11"/>
+            <path d="m8 32 8-5m10-6 8-5M43 11l8-4"/>
           </svg>
-          <h3>Embodied agents<br> in the real world</h3>
-          <p>Building agents that explore unfamiliar spaces, write code to control robots and adapt when people intervene.</p>
+          <h3>Embodied agents</h3>
+          <p>Helping robots navigate and adapt.</p>
           <div class="works">
             <div role="group" aria-label="First author">
               <a href="https://miicheyang.github.io/athena-nav/"><span>ATHENA</span> <span class="topics"><small>Navigation</small> <small>Agentic Harness</small></span></a>
@@ -109,7 +104,7 @@
               <a href="https://www.merl.com/publications/docs/TR2024-043.pdf"><span>RILA</span> <span class="topics"><small>Navigation</small> <small>Agent</small> <small>Audio</small></span></a>
             </div>
             <div role="group" aria-label="Co-author">
-              <a href="https://umass-embodied-agi.github.io/PRIME/"><span>PRIME</span> <span class="topics"><small>Robotics</small> <small>RL</small> <small>Code generation</small></span></a>
+              <a href="https://umass-embodied-agi.github.io/PRIME/"><span>PRIME</span> <span class="topics"><small>Robotics</small> <small>RL</small> <small>Code</small></span></a>
               <a href="https://umass-embodied-agi.github.io/TripwireAgent/"><span>Tripwire</span> <span class="topics"><small>Robotics</small> <small>Agent</small> <small>Interrupts</small></span></a>
               <a href="https://umass-embodied-agi.github.io/SyncWorld/"><span>SyncWorld</span> <span class="topics"><small>Robotics</small> <small>World models</small> <small>Simulation</small></span></a>
             </div>
@@ -117,12 +112,10 @@
         </article>
         <article>
           <svg viewBox="0 0 62 48" aria-hidden="true">
-            <circle cx="31" cy="24" r="19" fill="#d8e6df" stroke="none"/>
-            <path d="M1 24h6q3 0 4-6t4 6q3 20 6-3t6 0q4 37 7 4t6-1q3 17 6 2t6-2h9"/>
-            <path stroke="#d97142" d="M5 32c9 14 13-24 20-15s9 23 16 10 10-23 16-11"/>
+            <path d="M2 24c7 0 8-21 15-21s8 42 15 42S40 3 47 3s7 21 13 21M2 24c9 0 9-15 16-15s8 30 15 30 8-30 15-30 6 15 12 15M2 24c10 0 11-9 17-9s8 18 15 18 8-18 15-18 6 9 11 9M2 24h58"/>
           </svg>
-          <h3>Real-time multimodal<br> duplex interaction</h3>
-          <p>Using live audio and video to help assistants decide when to listen, speak or interrupt.</p>
+          <h3>Real-time duplex</h3>
+          <p>When to speak, listen or interrupt.</p>
           <div class="works">
             <div role="group" aria-label="First author">
               <a href="https://arxiv.org/abs/2612.37717"><span>Bandera</span> <span class="topics"><small>Audio</small> <small>Video</small> <small>Turn-taking</small> <small>Duplex</small></span></a>
