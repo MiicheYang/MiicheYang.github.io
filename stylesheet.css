@@ -20,15 +20,16 @@
 }
 
 :root {
-  --paper: #fcf8ef;
+  --paper: #faf3e4;
   --width: min(1080px, 87%);
-  --ink: #362a21;
-  --text: #443b30;
-  --slate: #6c604f;
-  --link: #39624d;
-  --line: #ddd2be;
+  --ink: #112d48;
+  --text: #292923;
+  --slate: #605648;
+  --link: #205476;
+  --line: #d6c8af;
   --serif: Newsreader, Georgia, serif;
-  --ochre: #99501f;
+  --red: #99381e;
+  background: var(--paper);
   scroll-padding-top: 22px;
 }
 * { box-sizing: border-box }
@@ -40,25 +41,17 @@ body {
   color: var(--text);
   font: 400 16px/1.6 "DM Sans", Arial, sans-serif;
 }
-body::before, body::after {
+/* The print sheet has a wide sky vignette above three instrument engravings. */
+body::before {
   content: "";
   position: absolute;
   inset: 0 0 auto auto;
   z-index: -1;
   pointer-events: none;
-  width: min(54vw, 930px, 100vw - 560px);
-  aspect-ratio: 3 / 2;
-  background: url(images/ginkgo.webp) top right / cover no-repeat;
+  width: min(44vw, 500px);
+  aspect-ratio: 1536 / 580;
+  background: url(images/woodcuts.webp) top right / 100% auto no-repeat;
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(to right, transparent 13%, black 36%), linear-gradient(to top, transparent, black 15%);
-  mask-composite: intersect;
-  opacity: .8;
-}
-body::after {
-  inset: auto auto 0 0;
-  width: min(33vw, 470px);
-  transform: rotate(180deg);
-  opacity: .45;
 }
 header, footer, section { width: var(--width); margin-inline: auto }
 a { color: var(--link); text-decoration: none }
@@ -71,7 +64,7 @@ strong { font-weight: 650; color: var(--ink) }
 h1, h2, h3, p, ul { margin-block: 0 }
 ul { list-style: none; padding: 0 }
 h1, h2, h3 { color: var(--ink); text-wrap: balance; font-family: var(--serif); font-weight: 500 }
-h2 { font-size: 42px; line-height: 1.1; letter-spacing: -.035em; font-weight: 460; font-style: italic; color: var(--ochre) }
+h2 { font-size: 42px; line-height: 1.1; letter-spacing: -.035em; font-weight: 580; color: var(--red) }
 h3 { font-size: 25px; line-height: 1.12; letter-spacing: -.025em }
 header, nav, .social, .social a, .section-head, footer {
   display: flex;
@@ -81,13 +74,13 @@ header, nav, .social, .social a, .section-head, footer {
 header {
   min-height: 80px;
   gap: clamp(18px, 2.4vw, 32px);
-  font: 510 18px/1.4 var(--serif);
+  font: 580 18px/1.4 var(--serif);
 }
 header a, .social a { color: var(--ink) }
 nav { gap: inherit }
-.cv { color: var(--ochre); white-space: nowrap }
+.cv { color: var(--red); white-space: nowrap }
 section { padding: 42px 0 }
-section + section { border-top: 1px solid var(--line) }
+section + section { border-top: 3px double #a9977a }
 .hero {
   display: grid;
   grid-template-columns: 62% 26%;
@@ -101,14 +94,13 @@ section + section { border-top: 1px solid var(--line) }
 h1 {
   grid-area: name;
   font-size: clamp(54px, 7vw, 94px);
-  letter-spacing: -.043em;
-  font-weight: 430;
+  letter-spacing: -.039em;
+  font-weight: 540;
   line-height: .98;
   padding-top: .08em;
   margin-left: -.035em;
 }
-h1 em { font-weight: 420; color: var(--ochre) }
-.portrait { grid-area: portrait; align-self: center; border-radius: 50% }
+.portrait { grid-area: portrait; align-self: center; margin-top: 52px; border-radius: 50% }
 .portrait img { width: 100%; height: auto; aspect-ratio: 1; border-radius: inherit }
 .intro { grid-area: intro; font-size: 16.5px; line-height: 1.62 }
 .intro p { text-wrap: pretty }
@@ -132,29 +124,28 @@ details ul { margin-top: 16px }
 .directions { margin-top: 28px }
 .directions article {
   display: grid;
-  grid-template-columns: 48px 1fr;
-  grid-template-areas: "leaf title" "leaf intro" "projects projects";
+  grid-template-columns: 58px 1fr;
+  grid-template-areas: "print title" "print intro" "projects projects";
   gap: 3px 18px;
   align-items: center;
 }
 .directions article + article { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line) }
 .directions article::before {
   content: "";
-  grid-area: leaf;
-  width: 46px;
-  height: 46px;
-  background: url(images/ginkgo.webp) -40px -171px / 448px auto no-repeat;
-  mask-image: radial-gradient(black 53%, transparent 72%);
+  grid-area: print;
+  width: 100%;
+  aspect-ratio: 1;
+  background: url(images/woodcuts.webp) 7% 100% / 360% auto no-repeat;
   mix-blend-mode: multiply;
 }
-.directions article:nth-child(2)::before { background-position: -27px -119px }
-.directions article:nth-child(3)::before { background-position: -27px -226px }
+.directions article:nth-child(2)::before { background-position: 54.5% 100% }
+.directions article:nth-child(3)::before { background-position: 95% 100% }
 .directions h3 { grid-area: title; font-size: 27px }
 .directions p { grid-area: intro; font-size: 15px; color: var(--slate) }
 .works { grid-area: projects; margin-top: 13px; font-size: 14px; font-weight: 620 }
 .works > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px 20px }
 .works > div:has(> a:only-child) { grid-template-columns: 1fr }
-.works > div + div { border-top: 1px solid #e5dac7; margin-top: 11px; padding-top: 11px }
+.works > div + div { border-top: 1px solid #d9cbb4; margin-top: 11px; padding-top: 11px }
 .works a { display: flex; align-items: center; gap: 10px }
 .works a > span:first-child { white-space: nowrap }
 .works a:hover { text-decoration: none }
@@ -168,9 +159,9 @@ details ul { margin-top: 16px }
   line-height: 1.35;
   color: #754911;
   background: #f5e9cc;
-  border-radius: 4px;
+  border-radius: 1px;
 }
-.directions article:nth-child(2) small { color: #3e5938; background: #e5ecdc }
+.directions article:nth-child(2) small { color: #224763; background: #e0e5e4 }
 .directions article:nth-child(3) small { color: #863d29; background: #f6e4d9 }
 
 .section-head { margin-bottom: 12px }
@@ -245,7 +236,7 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
 .pastimes button:is(:hover, :focus-visible) { filter: saturate(1.25) }
 @media (max-width: 980px) {
   :root { --width: 91% }
-  body::before { width: 42% }
+  .portrait { margin-top: 0 }
   header { font-size: 16px; gap: 18px }
   .hero { padding-block: 44px }
   .intro { font-size: 16px }
@@ -263,16 +254,17 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
-  body::before {
-    top: 46px;
-    width: 55%;
-    opacity: .68;
-    mask-image: linear-gradient(to right, transparent 10%, black 48%), linear-gradient(to bottom, transparent, black 17%, black 77%, transparent);
+  body::before { width: min(43vw, 262px) }
+  header {
+    padding-top: 12px;
+    font-size: clamp(13px, 3.5vw, 18px);
   }
-  body::after { width: 43%; opacity: .34 }
-  header { gap: 10px; min-height: 58px; font-size: clamp(12px, 3.5vw, 16px) }
-  nav { flex: 1; justify-content: space-between; gap: 4px }
-  nav a { padding: 8px 0 }
+  nav {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+    gap: 0 3vw;
+  }
+  header a { padding-block: 6px }
   .cv span { display: none }
   .hero {
     grid-template-columns: minmax(0, 1fr) 24%;
@@ -283,7 +275,7 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
       "links links";
     padding-block: 28px;
   }
-  h1 { font-size: min(12vw, 75px); align-self: center }
+  h1 { font-size: min(11.3vw, 73px); align-self: center }
   .intro { font-size: 15.5px }
   .social { gap: 6px; justify-content: space-between; font-size: 14px; max-width: 375px }
   .split { grid-template-columns: 1fr; gap: 18px }
@@ -292,7 +284,6 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   time { font-size: 12px }
   .directions { margin-top: 20px }
   .directions article { grid-template-columns: 40px 1fr; column-gap: 10px }
-  .directions article::before { transform: scale(.8); transform-origin: left }
   .directions p { font-size: 14px }
   .directions h3 { padding-top: 4px; font-size: clamp(20px,5vw,24px) }
   .works > div { grid-template-columns: 1fr }
@@ -311,8 +302,8 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
 @media (max-width: 375px) {
   .works a { display: flex; flex-direction: column; align-items: flex-start; gap: 3px }
   .social svg { display: none }
-  header { gap: 8px; font-size: 12px }
-  .directions article { grid-template-areas: "leaf title" "intro intro" "projects projects" }
+  header { font-size: 12px }
+  .directions article { grid-template-areas: "print title" "intro intro" "projects projects" }
   .section-head { align-items: start; flex-direction: column }
   footer { font-size: 12px }
   .pastimes button { font-size: 17px }
