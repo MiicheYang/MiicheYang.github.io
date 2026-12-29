@@ -170,10 +170,9 @@ details ul { margin-top: 16px }
 .works > div { display: flex; flex-wrap: wrap; gap: 6px 24px }
 .works > div + div { border-top: 1px solid #d9cbb4; margin-top: 6px; padding-top: 6px }
 .works a { display: flex; align-items: center; gap: 7px; max-width: 100% }
-.works a > span:first-child { white-space: nowrap }
+.works a > span:first-child { white-space: nowrap; text-decoration: underline; text-underline-offset: .2em }
 .works a:hover { text-decoration: none }
-.works a:hover > span:first-child { text-decoration: underline; text-underline-offset: .22em }
-.works a > span:first-child::after { content: " ↗"; font-size: .9em }
+.works a:is(:hover, :focus-visible) > span:first-child { color: var(--red) }
 .topics { display: flex; flex-wrap: wrap; gap: 4px }
 .topics small {
   padding: 2px 5px;
@@ -328,10 +327,9 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   .history span { margin: 2px 0 }
 }
 @media (max-width: 540px) {
-  .works a { display: grid; grid-template-columns: 86px 1fr }
+  .works a { display: grid; grid-template-columns: 74px 1fr }
 }
 @media (max-width: 355px) {
-  .works a { grid-template-columns: 82px 1fr; font-size: 13px; gap: 6px }
   .topics { gap: 3px }
   .topics small { font-size: 11px; padding-inline: 3px }
 }
