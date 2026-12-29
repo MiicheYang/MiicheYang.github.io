@@ -132,34 +132,32 @@ summary::after { content: ""; display: inline-block; margin: 0 0 3px 9px; width:
 details[open] summary::after { transform: rotate(225deg); margin-bottom: 0 }
 details ul { margin-top: 16px }
 .paper-honor { color: #bd3028; font-weight: 650 }
-.directions { display: grid; grid-template-columns: repeat(3,1fr); margin-top: 26px }
-.directions article { display: flex; flex-direction: column; align-items: start; padding: 0 clamp(22px,3vw,44px) }
-@media (min-width: 761px) {
-  @supports (grid-template-rows: subgrid) {
-    .directions article { display: grid; grid-template-rows: subgrid; grid-row: span 5 }
-    .directions .works { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-items: start }
-  }
+.directions { margin-top: 27px }
+.directions article {
+  display: grid;
+  grid-template-columns: 62px 34% 1fr;
+  grid-template-areas: "icon title projects" ". intro projects";
+  gap: 10px 22px;
+  align-items: center;
 }
-.directions article:first-child { padding-left: 0 }
-.directions article:last-child { padding-right: 0 }
-.directions article + article { border-left: 1px solid var(--line) }
-.directions svg { color: #21575b; width: 62px; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none; margin-bottom: 15px }
-.directions p { margin: 10px 0 16px; max-width: 35ch; font-size: 15px }
-.works { width: 100%; font-size: 14px; font-weight: 650 }
+.directions article + article { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line) }
+.directions svg { grid-area: icon; align-self: end; color: #21575b; width: 62px; stroke: currentColor; stroke-width: 1.85; stroke-linecap: round; stroke-linejoin: round; fill: none }
+.directions h3 { grid-area: title; align-self: end }
+.directions p { grid-area: intro; align-self: start; font-size: 15px; max-width: 36ch }
+.works { grid-area: projects; font-size: 15px; font-weight: 650 }
 .works > div { display: grid; gap: 7px }
 .works > div + div { border-top: 1px solid var(--line); margin-top: 11px; padding-top: 11px }
-.works a { display: grid; grid-template-columns: 7em 1fr; align-items: center }
+.works a { display: grid; grid-template-columns: 7.6em 1fr; align-items: center }
 .works a:hover { text-decoration: none }
-.works a:hover span { text-decoration: underline; text-underline-offset: .22em }
-.works span::after { content: " ↗"; font-size: .9em }
-.works small {
-  justify-self: start;
+.works a:hover > span:first-child { text-decoration: underline; text-underline-offset: .22em }
+.works a > span:first-child::after { content: " ↗"; font-size: .9em }
+.topics { display: flex; flex-wrap: wrap; gap: 5px }
+.topics small {
   padding: 3px 8px;
   border-radius: 5px;
   font-size: 12px;
   font-weight: 500;
   line-height: 1.35;
-  text-wrap: balance;
   color: #275d59;
   background: #e3f0eb;
 }
@@ -243,8 +241,9 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   .social svg { width: 16px }
   h2 { font-size: 33px }
   .directions h3 { font-size: 21px }
-  .directions article { padding-inline: 19px }
-  .works a { font-size: 13px }
+  .directions article { grid-template-columns: 46px 32% 1fr; column-gap: 14px }
+  .works { font-size: 14px }
+  .works a { grid-template-columns: 7em 1fr }
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
@@ -265,17 +264,20 @@ footer { padding: 32px 0 45px; gap: 12px; flex-wrap: wrap; font-size: 14px }
   h1 { font-size: min(12vw, 75px); align-self: center }
   .intro { font-size: 15.5px }
   .social { gap: 6px; justify-content: space-between; font-size: 14px; max-width: 375px }
-  .split, .directions { grid-template-columns: 1fr; gap: 18px }
+  .split { grid-template-columns: 1fr; gap: 18px }
   section, #news { padding: 26px 0 }
   .updates li { grid-template-columns: 80px 1fr; font-size: 15px }
   time { font-size: 12px }
-  .directions { margin-top: 20px; gap: 20px }
-  .directions article { display: grid; grid-template-columns: 46px 1fr; align-items: center; gap: 8px 14px; padding: 0 }
-  .directions article + article { border: 0 }
+  .directions { margin-top: 20px }
+  .directions article {
+    grid-template-columns: 46px 1fr;
+    grid-template-areas: "icon title" "intro intro" "projects projects";
+    row-gap: 12px;
+  }
+  .directions h3, .directions svg { align-self: center }
   .directions br { display: none }
-  .directions svg, .directions p { margin: 0 }
-  .directions h3 { padding-top: 5px }
-  .directions p, .works { grid-column: 2; max-width: none }
+  .directions p { max-width: none }
+  .topics small { padding-inline: 6px }
   .section-head { gap: 10px; flex-wrap: wrap; margin: 0 }
   .section-head h2 { font-size: clamp(26px, 7vw, 33px) }
   .switch button { font-size: 14px; padding: 6px 9px }
