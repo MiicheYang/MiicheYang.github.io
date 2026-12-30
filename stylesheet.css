@@ -49,15 +49,15 @@ body::before {
   pointer-events: none;
   width: min(36vw, 520px);
   aspect-ratio: 8 / 3;
-  background: url(images/nocturne.webp) top right / 100% auto no-repeat;
+  background: url(images/stardust.webp) top right / 100% auto no-repeat;
   mix-blend-mode: multiply;
 }
 body::after {
   content: "";
   display: block;
-  aspect-ratio: 3 / 1;
-  background: url(images/observatory.webp) center bottom / 100% auto no-repeat;
-  margin-top: clamp(-92px, 210px - 25vw, -28px);
+  aspect-ratio: 5 / 1;
+  background: url(images/lakeside.webp) center bottom / 100% auto no-repeat;
+  margin-top: clamp(-96px, -7vw, -28px);
   mix-blend-mode: multiply;
   pointer-events: none;
 }
@@ -105,15 +105,17 @@ section + section::before, footer::before {
   background: url(images/ornament.svg) center / 82% auto no-repeat, var(--paper) url(images/fibres.svg);
 }
 #research::before, #publications::before {
-  width: 228px;
+  width: clamp(154px, 20vw, 248px);
   height: auto;
-  aspect-ratio: 3.4;
-  top: -35px;
-  background: url(images/science.webp) center / 92% auto no-repeat, var(--paper) url(images/fibres.svg);
+  aspect-ratio: 3.25;
+  top: -1.5px;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(transparent, black 3% 97%, transparent);
+  background: url(images/atlas.webp) center top / 92% auto no-repeat, var(--paper) url(images/fibres.svg);
   pointer-events: none;
   background-blend-mode: multiply;
 }
-#publications::before { background-position: center 98%, 0 0 }
+#publications::before { background-position: center bottom, 0 0 }
 .hero {
   display: grid;
   grid-template-columns: 62% 26%;
@@ -348,7 +350,6 @@ footer {
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
   body::before { width: min(36vw, 262px) }
-  #research::before, #publications::before { width: 128px; top: -20px }
   header {
     padding-top: 12px;
     font-size: clamp(13px, 3.5vw, 18px);
