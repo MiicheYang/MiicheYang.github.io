@@ -52,6 +52,15 @@ body::before {
   background: url(images/nocturne.webp) top right / 100% auto no-repeat;
   mix-blend-mode: multiply;
 }
+body::after {
+  content: "";
+  display: block;
+  aspect-ratio: 3 / 1;
+  background: url(images/observatory.webp) center bottom / 100% auto no-repeat;
+  margin-top: clamp(-92px, 210px - 25vw, -28px);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
 header, footer, section { width: var(--width); margin-inline: auto }
 a { color: var(--link); text-decoration: none }
 a:hover, summary:hover { color: var(--link); text-decoration: underline; text-underline-offset: .22em }
@@ -95,7 +104,30 @@ section + section::before, footer::before {
   height: 24px;
   background: url(images/ornament.svg) center / 82% auto no-repeat, var(--paper) url(images/fibres.svg);
 }
+/* The satellite, prism and oscilloscope occupy consecutive thirds of the print. */
+.hero::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: url(images/science.webp) center top / 100% auto no-repeat;
+  aspect-ratio: 3 / 1;
+  mix-blend-mode: multiply;
+  width: 20%;
+  top: 5%;
+  left: 52%;
+}
+#research::before, #publications::before {
+  width: 228px;
+  height: auto;
+  aspect-ratio: 3.4;
+  top: -35px;
+  background: url(images/science.webp) center / 92% auto no-repeat, var(--paper) url(images/fibres.svg);
+  pointer-events: none;
+  background-blend-mode: multiply;
+}
+#publications::before { background-position: center 98%, 0 0 }
 .hero {
+  position: relative;
   display: grid;
   grid-template-columns: 62% 26%;
   grid-template-areas:
@@ -271,24 +303,40 @@ footer {
 }
 .address { font-weight: 570 }
 .pastimes {
+  --gold: #edb044;
+  --rust: #c04b27;
+  --ivory: #fff4d9;
   flex-basis: 100%;
   display: flex;
   justify-content: center;
-  margin-top: 15px;
+  margin-top: 24px;
 }
 .pastimes button {
+  display: grid;
+  place-items: center;
   border: 0;
   background: none;
+  color: var(--ink);
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   padding: 0;
-  width: min(38px, 10vw);
-  height: 42px;
-  font: 19px/1 "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  width: min(46px, 10%);
+  height: 44px;
   cursor: pointer;
-  transform-origin: 50% 80%;
 }
-.pastimes button:is(:hover, :focus-visible) { filter: saturate(1.25) }
+.pastimes svg {
+  width: min(34px, 96%);
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pastimes .spark { opacity: 0; stroke: var(--rust); stroke-width: 2.5 }
+.pastimes button:is(:hover, :focus-visible) { color: #234f66 }
 @media (max-width: 980px) {
   :root { --width: 91% }
   .portrait { margin-top: 0 }
@@ -314,6 +362,8 @@ footer {
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
   body::before { width: min(36vw, 262px) }
+  .hero::before { width: 23%; left: 49%; top: -10px }
+  #research::before, #publications::before { width: 128px; top: -20px }
   header {
     padding-top: 12px;
     font-size: clamp(13px, 3.5vw, 18px);
@@ -377,7 +427,6 @@ footer {
   header { font-size: 12px }
   .section-head { align-items: start; flex-direction: column }
   footer { font-size: 12px }
-  .pastimes button { font-size: 17px }
   .intro p a { overflow-wrap: anywhere }
 }
 @media (prefers-reduced-motion: no-preference) {
