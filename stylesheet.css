@@ -41,16 +41,15 @@ body {
   color: var(--text);
   font: 400 16px/1.6 "DM Sans", Arial, sans-serif;
 }
-/* The print sheet has a wide sky vignette above three instrument engravings. */
 body::before {
   content: "";
   position: absolute;
   inset: 0 0 auto auto;
   z-index: -1;
   pointer-events: none;
-  width: min(44vw, 500px);
-  aspect-ratio: 1536 / 580;
-  background: url(images/woodcuts.webp) top right / 100% auto no-repeat;
+  width: min(36vw, 520px);
+  aspect-ratio: 8 / 3;
+  background: url(images/nocturne.webp) top right / 100% auto no-repeat;
   mix-blend-mode: multiply;
 }
 header, footer, section { width: var(--width); margin-inline: auto }
@@ -87,7 +86,7 @@ section + section {
   position: relative;
   border-top: 3px double #9d855f;
 }
-section + section::before {
+section + section::before, footer::before {
   content: "";
   position: absolute;
   inset: -13px 0 auto;
@@ -134,16 +133,15 @@ h1 {
 .social a { gap: 7px }
 .social svg { width: 18px; fill: none; stroke: var(--red); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
 .split { display: grid; grid-template-columns: 25% minmax(0, 1fr) }
-/* Four matching woodcuts share one sheet. */
-.split h2::after, footer::before {
+.split h2::after {
   content: "";
   display: block;
   background: url(images/press.webp) 0 0 / 200% auto no-repeat;
   mix-blend-mode: multiply;
   width: 118px;
   aspect-ratio: 1;
+  margin: 12px 0 0 -4px;
 }
-.split h2::after { margin: 12px 0 0 -4px }
 #news h2::after { width: 98px; margin-top: 0 }
 #experience h2::after { background-position: 100% 0 }
 #service h2::after { background-position: 0 100% }
@@ -271,16 +269,6 @@ footer {
   font: 500 17px/1.4 var(--serif);
   border-top: 3px double #9d855f;
 }
-footer::before {
-  position: absolute;
-  inset: -34px 0 auto;
-  margin: auto;
-  width: 72px;
-  background: url(images/press.webp) 100% 100% / 200% auto no-repeat, var(--paper) url(images/fibres.svg);
-  mix-blend-mode: normal;
-  background-blend-mode: multiply;
-  transform: scaleX(-1);
-}
 .address { font-weight: 570 }
 .pastimes {
   flex-basis: 100%;
@@ -325,7 +313,7 @@ footer::before {
 }
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
-  body::before { width: min(43vw, 262px) }
+  body::before { width: min(36vw, 262px) }
   header {
     padding-top: 12px;
     font-size: clamp(13px, 3.5vw, 18px);
