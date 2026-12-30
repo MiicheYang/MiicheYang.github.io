@@ -104,18 +104,6 @@ section + section::before, footer::before {
   height: 24px;
   background: url(images/ornament.svg) center / 82% auto no-repeat, var(--paper) url(images/fibres.svg);
 }
-/* The satellite, prism and oscilloscope occupy consecutive thirds of the print. */
-.hero::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  background: url(images/science.webp) center top / 100% auto no-repeat;
-  aspect-ratio: 3 / 1;
-  mix-blend-mode: multiply;
-  width: 20%;
-  top: 5%;
-  left: 52%;
-}
 #research::before, #publications::before {
   width: 228px;
   height: auto;
@@ -127,7 +115,6 @@ section + section::before, footer::before {
 }
 #publications::before { background-position: center 98%, 0 0 }
 .hero {
-  position: relative;
   display: grid;
   grid-template-columns: 62% 26%;
   grid-template-areas:
@@ -159,7 +146,6 @@ h1 {
 }
 .intro p { text-wrap: pretty }
 .intro p + p { margin-top: 12px }
-.intro p:last-child { font-style: italic }
 .intro p a, .updates a { font-weight: 550 }
 .social { grid-area: links; gap: 26px; font: 580 17px/1.5 var(--serif); flex-wrap: wrap }
 .social a { gap: 7px }
@@ -362,7 +348,6 @@ footer {
 @media (max-width: 760px) {
   :root { --width: min(580px, 90%) }
   body::before { width: min(36vw, 262px) }
-  .hero::before { width: 23%; left: 49%; top: -10px }
   #research::before, #publications::before { width: 128px; top: -20px }
   header {
     padding-top: 12px;
