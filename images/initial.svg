@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="#f7e6c8">
+  <path fill="none" stroke="#f7e6c8" d="M3 3H61V61H3Z"/>
+  <g id="corner">
+    <path d="M5 5h13C10 7 7 10 5 18ZM7 15Q8 9 16 7Q11 11 7 15Z"/>
+    <path d="M3 0 6 3 3 6 0 3Z"/>
+  </g>
+  <use href="#corner" transform="rotate(90 32 32)"/>
+  <use href="#corner" transform="rotate(180 32 32)"/>
+  <use href="#corner" transform="rotate(270 32 32)"/>
+</svg>
